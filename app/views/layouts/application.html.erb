@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Rails Simple CMS" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# <link rel="manifest" href="/manifest.json"> %>
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    >
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+
+    <%= yield %>
+
+    <%= render SimpleFooterComponent.new(css_class: "main-footer container") %>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+        // Add any JavaScript to be run after the page loads
+          console.log("Welcome to the Rails Simple CMS!");
+      })
+      document.addEventListener("turbo:load", function() {
+        // Add any JavaScript to be run after a Turbo visit
+      })
+    </script>
+  </body>
+</html>

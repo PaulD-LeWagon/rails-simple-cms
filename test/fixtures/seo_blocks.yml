@@ -1,0 +1,29 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  page_id: 1
+  meta_title: MyString
+  meta_description: MyText
+  keywords: MyString
+  og_title: MyString
+  og_description: MyText
+  og_image_url: MyString
+  canonical_url: MyString
+  noindex: false
+  nofollow: false
+  created_at: 2025-06-20 13:30:14
+  updated_at: 2025-06-20 13:30:14
+
+two:
+  page_id: 1
+  meta_title: MyString
+  meta_description: MyText
+  keywords: MyString
+  og_title: MyString
+  og_description: MyText
+  og_image_url: MyString
+  canonical_url: MyString
+  noindex: false
+  nofollow: false
+  created_at: 2025-06-20 13:30:14
+  updated_at: 2025-06-20 13:30:14

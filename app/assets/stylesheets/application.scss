@@ -1,0 +1,119 @@
+/*
+ * This is a manifest file that'll be compiled into application.css, which will include all the files
+ * listed below.
+ *
+ * Any CSS (and SCSS, if configured) file within this directory, lib/assets/stylesheets, or any plugin's
+ * vendor/assets/stylesheets directory can be referenced here using a relative path.
+ *
+ * You're free to add application-wide styles to this file and they'll appear at the bottom of the
+ * compiled file so the styles you add here take precedence over styles defined in any other CSS
+ * files in this directory. Styles in this file should be added after the last require_* statement.
+ * It is generally better to create a new file per style scope.
+ *
+ */
+
+@import "variables";
+@import "mixins";
+
+h1.title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+h2.subtitle {
+  font-size: 1.75rem;
+  font-weight: normal;
+  font-style: italic;
+  font-family: cursive;
+  color: $secondary-color;
+  margin-bottom: 1rem;
+  &.smaller {
+    font-size: 1.125rem;
+  }
+}
+
+nav.header-nav {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 1rem;
+  color: white;
+
+  a {
+    color: white;
+    text-decoration: none;
+    margin-right: 1rem;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+h1 {
+  margin: 2rem 0 1rem 0;
+  small {
+    font-size: 1rem;
+    color: $secondary-color;
+    font-style: italic;
+  }
+}
+
+input[type="submit"] {
+  margin: 0;
+}
+
+footer {
+  text-align: center;
+  margin-top: 2rem;
+  padding: 1rem;
+
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  a {
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+  p {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+  }
+}
+
+.hero-component {
+  background-color: $primary-color;
+  margin: 0 0 2rem 0;
+  padding: 10rem 3rem;
+  color: white;
+  height: 100vh;
+
+  div.container {
+    grid-template-columns: 1fr 4fr;
+    align-items: center;
+    text-align: left;
+    gap: 1rem;
+
+    .logo-wrap img {
+      width: 100%;
+      height: auto;
+      border-radius: 100%;
+    }
+
+    .hero-title {
+      font-size: 2.5rem;
+      font-weight: bold;
+    }
+
+    .hero-subtitle {
+      font-size: 2rem;
+      font-style: italic;
+      font-family: cursive;
+      color: $tertirary-color;
+    }
+  }
+}

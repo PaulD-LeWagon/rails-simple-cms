@@ -1,0 +1,63 @@
+# This file is auto-generated from the current state of the database. Instead
+# of editing this file, please use the migrations feature of Active Record to
+# incrementally modify your database, and then regenerate this schema definition.
+#
+# This file is the source Rails uses to define your schema when running `bin/rails
+# db:schema:load`. When creating a new database, `bin/rails db:schema:load` tends to
+# be faster and is potentially less error prone than running all of your
+# migrations from scratch. Old migrations may fail to apply correctly if those
+# migrations use external dependencies or application code.
+#
+# It's strongly recommended that you check this file into your version control system.
+
+ActiveRecord::Schema[7.2].define(version: 2025_06_20_123317) do
+  # These are extensions that must be enabled in order to support this database
+  enable_extension "plpgsql"
+
+  create_table "content_blocks", force: :cascade do |t|
+    t.bigint "page_id", null: false
+    t.string "name", null: false
+    t.text "content"
+    t.string "block_type", default: "text"
+    t.integer "order", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["page_id", "name"], name: "index_content_blocks_on_page_id_and_name", unique: true
+    t.index ["page_id"], name: "index_content_blocks_on_page_id"
+  end
+
+  create_table "pages", force: :cascade do |t|
+    t.string "title", null: false
+    t.string "slug", null: false
+    t.text "body"
+    t.boolean "published", default: false, null: false
+    t.datetime "published_at"
+    t.integer "parent_id"
+    t.integer "order", default: 0, null: false
+    t.string "template_name", default: "default"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["parent_id"], name: "index_pages_on_parent_id"
+    t.index ["slug"], name: "index_pages_on_slug", unique: true
+  end
+
+  create_table "seo_meta", force: :cascade do |t|
+    t.bigint "page_id", null: false
+    t.string "meta_title"
+    t.text "meta_description"
+    t.string "keywords"
+    t.string "og_title"
+    t.text "og_description"
+    t.string "og_image_url"
+    t.string "canonical_url"
+    t.boolean "noindex", default: false, null: false
+    t.boolean "nofollow", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["page_id"], name: "index_seo_meta_on_page_id", unique: true
+  end
+
+  add_foreign_key "content_blocks", "pages"
+  add_foreign_key "pages", "pages", column: "parent_id", on_delete: :nullify
+  add_foreign_key "seo_meta", "pages"
+end

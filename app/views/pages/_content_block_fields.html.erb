@@ -1,0 +1,7 @@
+<div class="nested-fields">
+  <%= f.input :name %>
+  <%= f.input :content, as: :text, input_html: { rows: 5 } %>
+  <%= f.input :block_type, collection: ['text', 'html', 'image', 'video'], include_blank: 'Select Block Type' %>
+  <%= f.input :order %>
+  <%= link_to_remove_association "Remove Block", f %>
+</div>

@@ -1,0 +1,38 @@
+<h1><%= @page.title %> [<%= link_to 'Edit Page', edit_page_path, class: 'btn btn-primary' %>]</h1>
+<p><strong>Slug:</strong> <%= @page.slug %></p>
+<p><strong>Template:</strong> <%= @page.template_name %></p>
+<p><strong>Published:</strong> <%= @page.published? ? 'Yes' : 'No' %></p>
+<p><strong>Parent Page:</strong> <%= @page.parent ? link_to(@page.parent.title, page_path(@page.parent.slug)) : 'No Parent' %></p>
+<p><strong>Order:</strong> <%= @page.order %></p>
+<p><strong>SEO Settings:</strong></p>
+<p><strong>Meta Title:</strong> <%= @page.seo_meta.meta_title %></p>
+<p><strong>Meta Description:</strong> <%= @page.seo_meta.meta_description %></p>
+<p><strong>Keywords:</strong> <%= @page.seo_meta.keywords %></p>
+<p><strong>Open Graph Title:</strong> <%= @page.seo_meta.og_title %></p>
+<p><strong>Open Graph Description:</strong> <%= @page.seo_meta.og_description %></p>
+<p><strong>Open Graph Image URL:</strong> <%= @page.seo_meta.og_image_url %></p>
+<p><strong>Canonical URL:</strong> <%= @page.seo_meta.canonical_url %></p>
+<p><strong>Noindex:</strong> <%= @page.seo_meta.noindex? ? 'Yes' : 'No' %></p>
+<p><strong>Nofollow:</strong> <%= @page.seo_meta.nofollow? ? 'Yes' : 'No' %></p>
+<p><strong>Created At:</strong> <%= @page.created_at.strftime("%B %d, %Y") %></p>
+<p><%= @page.created_at.strftime("%B %d, %Y") %></p>
+<p><strong>Last Updated:</strong> <%= @page.updated_at.strftime("%B %d, %Y") %></p>
+
+<img src="<%= @page.seo_meta.og_image_url %>" alt="<%= @page.title %> Image" class="img-fluid">
+
+<p><%= @page.body %></p>
+
+<% if @page.content_blocks.any? %>
+<h2>Content Blocks:</h2>
+  <p>Below are the content blocks associated with this page:</p>
+  <% @page.content_blocks.each_with_index do |content_block, i| %>
+    <div class="content-block">
+      <h2><%= content_block.order %>: <%= content_block.block_type %> - <%= content_block.name %></h2>
+      <p><%= content_block.content %></p>
+      <p><%= content_block.created_at.strftime("%B %d, %Y") %></p>
+    </div>
+  <% end %>
+<% else %>
+  <h2>No Content Blocks</h2>
+  <p>This page does not have any content blocks associated with it.</p>
+<% end %>

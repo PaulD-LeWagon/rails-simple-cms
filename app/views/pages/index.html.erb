@@ -1,0 +1,45 @@
+<%= render HeroComponent.new do |hero| %>
+  <% hero.with_logo(src: "https://www.w3schools.com/howto/img_avatar.png", alt: "Avatar Logo") %>
+  <% hero.with_title(text: "Welcome to the Jungle") %>
+  <% hero.with_subtitle(text: "Your journey starts here...") %>
+<% end %>
+
+<%= render SimpleNavComponent.new(css_class: "header-nav container") %>
+
+<%= render PageTitleComponent.new(text: "Simple CMS", css_class: "container") %>
+
+<%= render PageSubtitleComponent.new(css_class: "smaller container") do %>
+  <% if @pages.empty? %>
+    (zero pages found)
+  <% else %>
+    (<%= @pages.count %> pages found)
+  <% end %>
+<% end %>
+
+<div class="grid container">
+  <div>
+    <h2>Published</h2>
+    <% if @pages.any?(&:published?) %>
+      <ul>
+        <% @pages.select(&:published?).each do |page| %>
+          <li><%= link_to page.title, page_path(page.slug) %></li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p>None published yet.</p>
+    <% end %>
+  </div>
+
+  <div>
+    <h2>Unpublished (draft)</h2>
+    <% if @pages.any?(&:draft?) %>
+      <ul>
+        <% @pages.select(&:draft?).each do |page| %>
+          <li><%= link_to page.title, page_path(page.slug) %></li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p>No drafts found.</p>
+    <% end %>
+  </div>
+</div>

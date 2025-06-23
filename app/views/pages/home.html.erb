@@ -1,0 +1,16 @@
+<%= render HeroComponent.new(css_class: "hero-component landing-page-hero") do |hero| %>
+  <% hero.with_logo(src: "https://www.w3schools.com/howto/img_avatar.png", alt: "Avatar Logo") %>
+  <% hero.with_title(text: "Welcome to the Jungle") %>
+  <% hero.with_subtitle(text: "Your journey starts here...") %>
+<% end %>
+
+<%= render SimpleNavComponent.new(css_class: "header-nav container") %>
+
+<%= render PageTitleComponent.new(text: "Simple CMS", css_class: "container") %>
+<%= render PageSubtitleComponent.new(text: "This is the 'Not Fucking About Crew'!", css_class: "smaller container") %>
+
+<div class="container">
+
+  <p><%= "Content to go here..." %></p>
+
+</div>
