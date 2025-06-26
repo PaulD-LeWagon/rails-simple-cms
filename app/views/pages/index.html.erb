@@ -1,19 +1,146 @@
-<%= render HeroComponent.new do |hero| %>
-  <% hero.with_logo(src: "https://www.w3schools.com/howto/img_avatar.png", alt: "Avatar Logo") %>
-  <% hero.with_title(text: "Welcome to the Jungle") %>
-  <% hero.with_subtitle(text: "Your journey starts here...") %>
+<%= render HeroComponent.new(
+  title: "Welcome to the Jungle",
+  subtitle: "Your journey starts here...",
+  src: "https://www.w3schools.com/howto/img_avatar.png",
+  alt: "Avatar Logo"
+) do %>
+
+  <button class="primary">Let's go Muva Fucka!</button>
+
 <% end %>
 
 <%= render SimpleNavComponent.new(css_class: "header-nav container") %>
 
-<%= render PageTitleComponent.new(text: "Simple CMS", css_class: "container") %>
+<%= render HeaderGroupComponent.new(
+  level: 1,
+  title: "The Simple CMS",
+  subtitle: @pages.empty? ? "(No pages found)" : "(#{@pages.count.to_s} pages found)",
+  css_class: "container"
+) %>
 
-<%= render PageSubtitleComponent.new(css_class: "smaller container") do %>
-  <% if @pages.empty? %>
-    (zero pages found)
-  <% else %>
-    (<%= @pages.count %> pages found)
+<%
+
+  src = "https://loremflickr.com/900/600/London,Paris"
+
+  inline_styles = <<~HTB
+    background-image: url('#{src}');
+    background-size: cover;
+    background-position: center;
+  HTB
+
+%>
+
+<div class="container grid">
+
+<article class="card tile" style="<%= inline_styles %>">
+  <a href="<%= home_path %>" class="cta-link">
+    <section class="content">
+      <hgroup>
+        <h3 class="title">
+          Futue Te Ipsum!
+        </h3>
+        <p class="subtitle">
+          Ego cogito sum, ergo sum!
+        </p>
+      </hgroup>
+    </section>
+  </a>
+</article>
+
+</div>
+
+<div class="container grid">
+
+  <%= render CardComponent.new(
+    title: "The Cat in the Hat",
+    subtitle: "I wish I had green eggs and ham!",
+    src: "https://loremflickr.com/1000/500/London,Paris",
+    cta_href: "http://gemini.google.com",
+    cta_text: "Let's go see Gemini!",
+    cta_class: "primary",
+    cta_role: "button"
+  ) do %>
+
+  <h4>Lorem Ipsum Dolor Sit Amet</h4>
+  <p>
+    Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+    Lorem Ipsum has been the...
+  </p>
+
   <% end %>
+  <%= render CardComponent.new(
+    title: "The Cat in the Hat",
+    subtitle: "I wish I had green eggs and ham!",
+    src: "https://loremflickr.com/1000/500/London,Paris",
+    cta_href: "http://gemini.google.com",
+    cta_text: "Let's go see Gemini!",
+    cta_class: "primary",
+    cta_role: "button"
+  ) do %>
+
+  <p>
+    Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+    Lorem Ipsum has been the industry's standard dummy text ever since the 1500s
+  </p>
+
+  <% end %>
+
+</div>
+
+<!--
+
+<%= render AccordionComponent.new(
+  css_class: "container",
+  items: [
+    {
+      is_button: true,
+      the_title: "The Vixen",
+      the_content: "The quick brown fox, jumped over the lazy dog!"
+    },
+    {
+      is_button: true,
+      title_class: 'secondary outline',
+      content_class: 'accordian-content',
+      item_class: "custom-accordian-item-class",
+      the_title: "The Dog",
+      the_content: "The lazy dog slept on the doorstep while the fox was about her business!"
+    }
+  ]
+) do %>
+
+  <hgroup>
+    <h3>My Accordian Header</h3>
+    <p>Passed in as a block.</p>
+  </hgroup>
+
+<% end %>
+
+<%= render HelloComponent.new(
+  text: "Te Amo, Pulcherima Es!",
+  css_class: "container",
+  html_options: {
+    class: "hello-suplemental-class",
+    data: {
+      test: "test-value",
+      user: {
+        id: 1,
+        name: 'Paul Devanney',
+        address: {
+          no: 19,
+          street: 'Lime St.',
+          postcode: "BD7 3HQ"
+        }
+      }
+    },
+    style: {
+      color: 'red',
+      font_weight: 'bold',
+    }
+  }
+) do %>
+
+  Where the Fuck Am I!?
+
 <% end %>
 
 <div class="grid container">
@@ -43,3 +170,5 @@
     <% end %>
   </div>
 </div>
+
+-->

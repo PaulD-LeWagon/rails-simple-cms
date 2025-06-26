@@ -1,0 +1,94 @@
+/**
+ * Card (<article>)
+ */
+//  article {
+//   margin-bottom: var(--pico-block-spacing-vertical);
+//   padding: var(--pico-block-spacing-vertical) var(--pico-block-spacing-horizontal);
+//   border-radius: var(--pico-border-radius);
+//   background: var(--pico-card-background-color);
+//   box-shadow: var(--pico-card-box-shadow);
+// }
+// article > header,
+// article > footer {
+//   margin-right: calc(var(--pico-block-spacing-horizontal) * -1);
+//   margin-left: calc(var(--pico-block-spacing-horizontal) * -1);
+//   padding: calc(var(--pico-block-spacing-vertical) * 0.66) var(--pico-block-spacing-horizontal);
+//   background-color: var(--pico-card-sectioning-background-color);
+// }
+// article > header {
+//   margin-top: calc(var(--pico-block-spacing-vertical) * -1);
+//   margin-bottom: var(--pico-block-spacing-vertical);
+//   border-bottom: var(--pico-border-width) solid var(--pico-card-border-color);
+//   border-top-right-radius: var(--pico-border-radius);
+//   border-top-left-radius: var(--pico-border-radius);
+// }
+// article > footer {
+//   margin-top: var(--pico-block-spacing-vertical);
+//   margin-bottom: calc(var(--pico-block-spacing-vertical) * -1);
+//   border-top: var(--pico-border-width) solid var(--pico-card-border-color);
+//   border-bottom-right-radius: var(--pico-border-radius);
+//   border-bottom-left-radius: var(--pico-border-radius);
+// }
+
+article.card {
+  border-radius: 0.75rem;
+  &.tile {
+    width: 17rem;
+    height: 11.333rem;
+    padding: 0;
+    .cta-link {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      section {
+        all: unset !important;
+      }
+      section.content {
+        height: 100%;
+      }
+    }
+  }
+
+  // display: grid;
+  // grid-template-columns: 1fr !important;
+  // grid-template-rows: 1fr minmax(3fr, auto) 1fr !important;
+  // gap: 0.25rem;
+  // width: auto;
+  // min-height: 250px;
+  // border-radius: 1rem;
+  // header.header {
+  //   hgroup {
+  //     .title {
+  //       font-size: 1.5rem;
+  //       margin-bottom: 0.125rem;
+  //     }
+  //     p.subtitle {
+  //       font-size: 0.75rem;
+  //       margin-bottom: 0.25rem;
+  //     }
+  //   }
+  // }
+  // section {
+  //   padding: 0.5rem;
+  //   overflow: auto;
+  //   min-height: 100px;
+  //   * {
+  //     color: white !important;
+  //     font-weight: bold;
+  //   }
+  // }
+  // header.header,
+  // section.content,
+  // footer.footer {
+  //   all: unset !important;
+  //   height: auto;
+  //   margin: 0;
+  //   border: none;
+  //   padding: 0.5rem;
+  // }
+}
