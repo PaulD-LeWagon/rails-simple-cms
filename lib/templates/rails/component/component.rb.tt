@@ -19,5 +19,9 @@ class <%= class_name %>Component < ApplicationComponent
   def html_attributes
     super
   end
+
+  def merge_hashes(retHash, *args)
+    super(retHash, *args)
+  end
 end
 <% end -%>

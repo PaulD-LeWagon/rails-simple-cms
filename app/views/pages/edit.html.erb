@@ -1,25 +1,29 @@
-<h1>Edit <%= @page.title %></h1>
-<% content_for :title, "Edit Page: #{@page.title}" %>
-<% if @page.published? %>
-  <div class="alert alert-warning">
-    <strong>Warning:</strong> This page is currently published. Editing it will affect the live site.
-  </div>
-<% end %>
-<% if @page.new_record? %>
-  <div class="alert alert-info">
-    <strong>Note:</strong> This is a new page. You can save it as a draft or publish it later.
-  </div>
-<% end %>
+<div class="container">
 
-<% if @page.errors.any? %>
-  <div class="alert alert-danger">
-    <h4><%= pluralize(@page.errors.count, "error") %> prohibited this page from being saved:</h4>
-    <ul>
-      <% @page.errors.full_messages.each do |message| %>
-        <li><%= message %></li>
-      <% end %>
-    </ul>
-  </div>
-<% end %>
+  <h1>Editing Page: <%= @page.title %></h1>
 
-<%= render 'form', page: @page %>
+  <% if @page.published? %>
+    <div class="alert alert-warning">
+      <strong>Warning:</strong> This page is currently published. Editing it will affect the live site.
+    </div>
+  <% end %>
+  <% if @page.new_record? %>
+    <div class="alert alert-info">
+      <strong>Note:</strong> This is a new page. You can save it as a draft or publish it later.
+    </div>
+  <% end %>
+
+  <% if @page.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(@page.errors.count, "error") %> prohibited this page from being saved:</h4>
+      <ul>
+        <% @page.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= render 'form', page: @page %>
+
+</section>

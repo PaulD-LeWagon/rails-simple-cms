@@ -33,6 +33,8 @@ class HeroComponent < ApplicationComponent
           <p class="subtitle">
             <%= @subtitle %>
           </p>
+          <%# This is where you can add a call to action (button/anchor) or %>
+          <%# even additional content. %>
           <%= content if content %>
         </hgroup>
       </div>
