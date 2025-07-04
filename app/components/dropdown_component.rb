@@ -25,18 +25,15 @@ class DropdownComponent < ApplicationComponent
       # Ensure each link has a default role and class
       link[:role] ||= "link"
       link[:class] ||= "primary"
-      # Generate the HTML for the link
-      to = {
-        href: link[:href],
+      # Create the anchor tag's attributes
+      attributes = {
         class: "dropdown-link #{link[:class]}",
+        href: link[:href],
         role: link[:role],
-        text: link[:text] || "Click here",
       }
+      # Generate the HTML for the list item
       tag.li do
-        tag.a link[:text],
-          href: to[:href],
-          class: to[:class],
-          role: to[:role]
+        tag.a link[:text] || "Click here", **attributes
       end
     end
   end

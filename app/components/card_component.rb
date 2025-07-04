@@ -30,6 +30,23 @@ class CardComponent < ApplicationComponent
     </article>
   ERB
 
+  # CardComponent is a component for creating a card-style UI element.
+  # It allows for a background image, title, subtitle, content, and multiple
+  # call-to-action links.
+  #
+  # The component can be customized with CSS classes and HTML options.
+  # e.g.
+  #   <%= render CardComponent.new(
+  #     src: "path/to/image.jpg",
+  #     title: "Card Title",
+  #     subtitle: "Card Subtitle",
+  #     ctas: [
+  #       { href: "/link1", text: "Link 1", class: "primary", role: "button" },
+  #       { href: "/link2", text: "Link 2", class: "secondary", role: "link" }
+  #     ],
+  #     css_class: "custom-card",
+  #     html_options: { data: { controller: "card" } }
+  #   ) %>
   def initialize(
     src: "",
     title: nil,
@@ -58,18 +75,18 @@ class CardComponent < ApplicationComponent
     @src = src
     @ctas = ctas.map do |cta|
       # Ensure keys are symbols
-      # cta = cta.deep_symbolize_keys
+      cta = cta.deep_symbolize_keys
       # Ensure each CTA has a default role and class
       cta[:role] ||= "link"
       cta[:class] ||= "primary"
-      # Generate the HTML for the CTA
-      to = {
-        href: cta[:href],
+      # Modify the class list and build the attributes hash
+      attributes = {
         class: "cta-link #{cta[:class]}",
+        href: cta[:href],
         role: cta[:role],
-        text: cta[:text] || "Click here",
       }
-      tag.a cta[:text] || "Click here", href: to[:href], class: to[:class], role: to[:role]
+      # Generate and return the HTML for the link
+      tag.a cta[:text] || "Click here", **attributes
     end
   end
 
