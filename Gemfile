@@ -70,7 +70,7 @@ gem "simple_form", github: "heartcombo/simple_form"
 gem "slugify"
 gem "cocoon"
 gem "jquery-rails"
-gem "friendly_id", "~> 5.4.0" # For friendly URLs
+gem "friendly_id", "~> 5.5.1" # For friendly URLs
 
 # Experimental additions
 # gem "rails_admin", "~> 3.0.0"
