@@ -1,0 +1,122 @@
+<%= simple_form_for [:admin, @page], wrapper: :pico, html: { class: "pico-page-form" } do |f| %>
+  <%= f.error_notification %>
+  <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
+
+  <div class="form-inputs">
+
+    <%= f.input :title,
+                placeholder: "Enter page title (the h1)",
+                # wrapper_html: { class: "field has hidden label" }
+                input_html: { class: "control", maxlength: 160 },
+                label: "The page title" %>
+
+    <%= f.input :body,
+                as: :rich_text,
+                placeholder: "Enter your content here",
+                input_html: { class: "control", rows: 10 },
+                label: "The main (rich text) content of the page" %>
+
+    <%= f.association :parent,
+                      collection: Page.where.not(id: @page.id).ordered,
+                      label_method: :title,
+                      value_method: :id,
+                      include_blank: "No Parent Page",
+                      label: "Set the parent page (if applicable)" %>
+
+    <%= f.input :order,
+                input_html: { class: "control", min: 0, step: 1 },
+                label: "The order of this page in the parent page's list (if applicable)" %>
+
+    <%= f.input :template_name,
+                collection: Page::TEMPLATE_TYPES.map { |type| [type.humanize.titleize, type] },
+                include_blank: "Select Template Type",
+                label: "Set the page layout template" %>
+
+    <h3>SEO Settings</h3>
+    <fieldset id="seo_meta">
+    <%= f.simple_fields_for :seo_meta do |seo_f| %>
+
+      <%= seo_f.input :meta_title,
+                      placeholder: "This is the title that will be used in SERPs",
+                      input_html: { class: "control", maxlength: 60 },
+                      label: "Meta title tag (recommended 60 characters MAX)." %>
+
+      <%= seo_f.input :meta_description,
+                      as: :text,
+                      placeholder: "This is the description that will be used for SERPs",
+                      input_html: { class: "control", rows: 7, maxlength: 155 },
+                      label: "Meta description tag (155 characters MAX)." %>
+
+      <%= seo_f.input :keywords,
+                      placeholder: "Enter your comma-separated keyword list here.",
+                      input_html: { class: "control", maxlength: 255 },
+                      label: "The keywords that summarise this page's key-concept or content - i.e. Your product or service!" %>
+
+      <%= seo_f.input :og_title,
+                      placeholder: "This is the title that will be used for social media sharing",
+                      input_html: { class: "control" },
+                      label: "The title that will be used for social media sharing" %>
+
+      <%= seo_f.input :og_description,
+                      as: :text,
+                      placeholder: "This is the description that will be used for social media sharing",
+                      input_html: { class: "control", rows: 10 },
+                      label: "The description that will be used for social media sharing" %>
+
+      <%= seo_f.input :og_image_url,
+                      placeholder: "Enter your image URL here",
+                      input_html: { class: "control" },
+                      label: "The image that will be used for social media sharing" %>
+
+      <%= seo_f.input :canonical_url,
+                      placeholder: "Enter your canonical URL here",
+                      input_html: { class: "control" },
+                      label: "The canonical URL for this page" %>
+
+      <%= seo_f.input :noindex,
+                      as: :boolean,
+                      hint: "Indicates whether this page should be indexed by search engines?",
+                      wrapper_html: { class: "with-inline-label" },
+                      input_html: { class: "control" } %>
+
+      <%= seo_f.input :nofollow,
+                      as: :boolean,
+                      hint: "Indicates whether search engines should follow outbound links on this page?",
+                      wrapper_html: { class: "with-inline-label" },
+                      input_html: { class: "control" } %>
+
+    <% end %>
+    </fieldset>
+
+    <h3>Content Blocks</h3>
+    <fieldset id="content_blocks">
+      <%= f.simple_fields_for :content_blocks do |block_f| %>
+        <%= render "content_block_fields", f: block_f %>
+      <% end %>
+    </fieldset>
+
+    <hr>
+
+    <%= f.input :published,
+                as: :boolean,
+                hint: "Publish this page to the World Wide Web and Beyond!?",
+                wrapper_html: { class: "with-inline-label" } %>
+
+  </div>
+
+
+
+  <div class="form-actions grid">
+
+    <%= link_to_add_association "Add Content Block", f, :content_blocks, partial: "content_block_fields", role: "button" %>
+
+    <%= link_to "Home", home_path, role: "button" %>
+
+    <% if @page.persisted? %>
+      <%= link_to "Delete Page", admin_page_path(@page.slug), method: :delete, data: { confirm: "Are you sure you want to delete this page?" }, role: "button" %>
+    <% end %>
+
+    <%= f.button :submit, role: "button" %>
+
+  </div>
+<% end %>

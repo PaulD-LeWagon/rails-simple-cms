@@ -39,7 +39,7 @@ environment ENV.fetch("RAILS_ENV", "development")
 # Specifies the number of worker processes to boot in clustered mode.
 # Workers are forked web server processes that can handle requests in parallel.
 # The default is set to 2 workers, which is a good starting point for most applications.
-workers ENV.fetch("WEB_CONCURRENCY", 2)
+# workers ENV.fetch("WEB_CONCURRENCY", 2)
 
 # Preload the application before forking workers for faster worker startup.
 preload_app!

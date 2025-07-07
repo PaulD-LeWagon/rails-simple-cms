@@ -1,45 +1,212 @@
-<%= render HeroComponent.new do |hero| %>
-  <% hero.with_logo(src: "https://www.w3schools.com/howto/img_avatar.png", alt: "Avatar Logo") %>
-  <% hero.with_title(text: "Welcome to the Jungle") %>
-  <% hero.with_subtitle(text: "Your journey starts here...") %>
+<%= render HeroComponent.new(
+  title: "Welcome to the Jungle",
+  subtitle: "Your journey starts here...",
+  src: "https://www.w3schools.com/howto/img_avatar.png",
+  alt: "Avatar Logo",
+) do %>
+
+  <button class="primary">Let's go Muva Fucka!</button>
+
 <% end %>
 
-<%= render SimpleNavComponent.new(css_class: "header-nav container") %>
+<%= render HeaderGroupComponent.new(
+  level: 1,
+  title: "The Simple CMS",
+  subtitle: @pages.empty? ? "(No pages found)" : "(#{@pages.count.to_s} pages found)",
+  css_class: "container"
+) %>
 
-<%= render PageTitleComponent.new(text: "Simple CMS", css_class: "container") %>
-
-<%= render PageSubtitleComponent.new(css_class: "smaller container") do %>
-  <% if @pages.empty? %>
-    (zero pages found)
-  <% else %>
-    (<%= @pages.count %> pages found)
-  <% end %>
-<% end %>
-
-<div class="grid container">
-  <div>
-    <h2>Published</h2>
-    <% if @pages.any?(&:published?) %>
-      <ul>
-        <% @pages.select(&:published?).each do |page| %>
-          <li><%= link_to page.title, page_path(page.slug) %></li>
-        <% end %>
-      </ul>
-    <% else %>
-      <p>None published yet.</p>
-    <% end %>
-  </div>
-
-  <div>
-    <h2>Unpublished (draft)</h2>
-    <% if @pages.any?(&:draft?) %>
-      <ul>
-        <% @pages.select(&:draft?).each do |page| %>
-          <li><%= link_to page.title, page_path(page.slug) %></li>
-        <% end %>
-      </ul>
-    <% else %>
-      <p>No drafts found.</p>
-    <% end %>
-  </div>
+<div class="container w-1-3">
+  <%= render DropdownComponent.new(
+    css_class: "dropdown-test-class",
+    items: [
+      {
+        href: "http://google.com",
+        text: "Go...",
+      },
+      {
+        href: "http://gemini.google.com",
+        text: "Gemini,",
+      },
+      {
+        href: "http://gemini.google.com",
+        text: "Fucking...",
+      },
+      {
+        href: "http://gemini.google.com",
+        text: "Gooooo!",
+      }
+    ]
+  ) %>
 </div>
+
+
+<div class="container">
+  <button>Primary (Default)</button>
+  <button class="secondary">Secondary</button>
+  <button class="contrast">Contrast</button>
+  <button class="primary outline">Outline</button>
+</div>
+
+<div class="container">
+  <button class="third">Third</button>
+  <button class="fourth">Fourth</button>
+  <button class="fifth">Fifth</button>
+  <button class="sixth">Sixth</button>
+</div>
+
+<div class="container">
+  <button class="third large-btn">Third</button>
+  <button class="fourth large-btn">Fourth</button>
+  <button class="fifth large-btn">Fifth</button>
+  <button class="sixth large-btn">Sixth</button>
+</div>
+
+<div class="container">
+  <button class="third small-btn">Third</button>
+  <button class="fourth small-btn">Fourth</button>
+  <button class="fifth small-btn">Fifth</button>
+  <button class="sixth small-btn">Sixth</button>
+</div>
+
+
+<div class="container grid">
+
+  <%= render CardTileComponent.new(
+    title: "Pulcherima Es",
+    subtitle: "Ita vero, te amo!",
+    cta_href: "http://gemini.google.com",
+    css_class: "primary",
+  ) %>
+
+  <%= render CardTileComponent.new(
+    title: "Pulcherima Es",
+    subtitle: "Ita vero, te amo!",
+    src: "https://loremflickr.com/900/600",
+    cta_href: "http://gemini.google.com",
+  ) %>
+
+  <%= render CardTileComponent.new(
+    title: "Futue Te Ipsum!",
+    subtitle: "Ego cogito sum, ergo sum!",
+    src: "https://loremflickr.com/900/600",
+    cta_href: "#{home_path}",
+  ) %>
+
+</div>
+
+<div class="container grid">
+
+  <%= render CardComponent.new(
+    title: "The Cat in the Hat",
+    subtitle: "I wish I had green eggs and ham!",
+    src: "https://loremflickr.com/1000/500/London,Paris",
+    ctas: [
+      {
+        href: "http://google.com",
+        text: "Go...",
+        class: "primary",
+        role: "button"
+      },
+      {
+        href: "http://gemini.google.com",
+        text: "Gemini!",
+        class: "secondary",
+        role: "button"
+      }
+    ]
+  ) do %>
+
+  <h4>Lorem Ipsum Dolor Sit Amet</h4>
+  <p>
+    Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+    Lorem Ipsum has been the...
+  </p>
+
+  <% end %>
+
+  <%= render CardComponent.new(
+    title: "The Cat in the Hat",
+    subtitle: "I wish I had green eggs and ham!",
+    src: "https://loremflickr.com/1000/500/London,Paris",
+    ctas: [
+      {
+        href: "http://gemini.google.com",
+        text: "Go Gem!",
+        class: "primary outline",
+        role: "button"
+      }
+    ]
+  ) do %>
+
+  <p>
+    Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+    Lorem Ipsum has been the industry's standard dummy text ever since the 1500s
+  </p>
+
+  <% end %>
+
+  <%= render CardComponent.new(
+    title: "The Cat in the Hat",
+    subtitle: "I wish I had green eggs and ham!",
+    src: "https://loremflickr.com/1000/500/London,Paris",
+    ctas: [
+      {
+        href: "http://gemini.google.com",
+        text: "Go...",
+        class: "primary outline",
+        role: "button"
+      },
+      {
+        href: "http://google.com",
+        text: "Fuck...",
+        class: "secondary",
+        role: "button"
+      },
+      {
+        href: "http://google.com",
+        text: "Off!",
+        class: "third outline",
+        role: "button"
+      }
+    ]
+  ) %>
+
+</div>
+
+<!--
+-->
+
+<%= render AccordionComponent.new(
+  css_class: "container",
+  items: [
+    {
+      is_button: true,
+      the_title: "The Vixen",
+      the_content: "The quick brown fox, jumped over the lazy dog!"
+    },
+    {
+      is_button: true,
+      title_class: 'secondary outline',
+      content_class: 'accordian-content',
+      item_class: "custom-accordian-item-class",
+      the_title: "The Dog",
+      the_content: "The lazy dog slept on the doorstep while the fox was about her business!"
+    },
+    {
+      is_button: true,
+      title_class: 'secondary',
+      content_class: 'accordian-content',
+      item_class: "custom-accordian-item-class",
+      the_title: "The Cat in the Hat",
+      the_content: "The cat in the hat sat on the mat, while the dog slept and the fox was out hunting!"
+    }
+  ]
+) do %>
+
+  <hgroup>
+    <h3>My Accordian Header</h3>
+    <p>Passed in as a block.</p>
+  </hgroup>
+
+<% end %>

@@ -1,0 +1,52 @@
+<%= render HeaderGroupComponent.new(
+     level: 1,
+     title: "CMS: Admin Dashboard",
+     subtitle: "Manage your pages, content blocks, and SEO settings.",
+     css_class: "container",
+   ) %>
+
+<div class="grid container">
+  <div>
+    <h2>Published</h2>
+    <% if @pages.any?(&:published?) %>
+      <ul>
+        <% @pages.select(&:published?).each do |page| %>
+          <li>
+            <div class="flex-between">
+              <span><%= page.title.length > 20 ? "#{page.title[0..20].strip}..." : page.title.strip %></span>
+              <span>
+                [<%= link_to "View", page_path(page.slug) %>]
+                [<%= link_to "Edit", edit_admin_page_path(page.slug) %>]
+                [<%= link_to "Delete", admin_page_path(page.slug), method: :delete, data: { confirm: "Are you sure?" } %>]
+              </span>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p>None published yet.</p>
+    <% end %>
+  </div>
+
+  <div>
+    <h2>Unpublished (draft)</h2>
+    <% if @pages.any?(&:draft?) %>
+      <ul>
+        <% @pages.select(&:draft?).each do |page| %>
+          <li>
+            <div class="flex-between">
+              <span><%= page.title.length > 20 ? "#{page.title[0..20].strip}..." : page.title.strip %></span>
+              <span>
+                [<%= link_to "View", page_path(page.slug) %>]
+                [<%= link_to "Edit", edit_admin_page_path(page.slug) %>]
+                [<%= link_to "Delete", admin_page_path(page.slug), method: :delete, data: { confirm: "Are you sure?" } %>]
+              </span>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p>No drafts found.</p>
+    <% end %>
+  </div>
+</div>

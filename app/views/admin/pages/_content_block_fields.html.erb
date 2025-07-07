@@ -1,0 +1,27 @@
+<div class="nested-fields">
+
+  <%= f.input :name,
+              placeholder: "Enter new block name",
+              # wrapper_html: { class: "field has hidden label" }
+              input_html: { class: "control" },
+              label: "The name of the block, used for identification" %>
+
+  <%= f.input :content,
+              as: :rich_text,
+              placeholder: "Enter the content for this block",
+              input_html: { class: "control", rows: 10 },
+              label: "The content for this block, can include text, images, and other rich content" %>
+
+  <%= f.input :order,
+              input_html: { class: "control" },
+              label: "The order of this block on the page, lower numbers appear first" %>
+
+  <%= f.input :block_type,
+              collection: ContentBlock::TYPES.map { |type| [type.humanize.titleize, type] },
+              include_blank: "Select Block Type",
+              input_html: { class: "control" },
+              label: "The type of content block (e.g. text, image, video, etc.)." %>
+
+  <%= link_to_remove_association "Remove Block", f, html: { role: "button" } %>
+
+</div>
