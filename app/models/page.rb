@@ -1,11 +1,14 @@
 class Page < ApplicationRecord
   # Associations
+  has_rich_text :body
   has_one :seo_meta, dependent: :destroy # If a page is deleted, its seo_meta should be deleted
   has_many :content_blocks, -> { order(:order) }, dependent: :destroy # Order blocks and delete if page is deleted
 
   # Self-referencing association for parent/child pages
   belongs_to :parent, class_name: "Page", optional: true, foreign_key: "parent_id"
   has_many :children, class_name: "Page", foreign_key: "parent_id", dependent: :nullify
+
+  TEMPLATE_TYPES = %w[default full_width sidebar_left sidebar_right].freeze
 
   # Validations
   validates :title, presence: true
@@ -51,7 +54,7 @@ class Page < ApplicationRecord
 
   def draft?
     !published? || (published? && published_at.nil?)
-  end 
+  end
 
   private
 

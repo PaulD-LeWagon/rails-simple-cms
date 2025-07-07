@@ -9,8 +9,6 @@
 
 <% end %>
 
-<%= render SimpleNavComponent.new(css_class: "header-nav container") %>
-
 <%= render HeaderGroupComponent.new(
   level: 1,
   title: "The Simple CMS",
@@ -212,59 +210,3 @@
   </hgroup>
 
 <% end %>
-
-<%= render HelloComponent.new(
-  text: "Lorem Ipsum Dolor Sit Amet!",
-  css_class: "container",
-  html_options: {
-    class: "hello-suplemental-class",
-    data: {
-      test: "test-value",
-      user: {
-        id: 1,
-        name: 'Paul Devanney',
-        address: {
-          no: 19,
-          street: 'Lime St.',
-          postcode: "BD7 3HQ"
-        }
-      }
-    },
-    style: {
-      color: 'red',
-      font_weight: 'bold',
-    }
-  }
-) do %>
-
-  Where the wild things are...
-
-<% end %>
-
-<div class="grid container">
-  <div>
-    <h2>Published</h2>
-    <% if @pages.any?(&:published?) %>
-      <ul>
-        <% @pages.select(&:published?).each do |page| %>
-          <li><%= link_to page.title, page_path(page.slug) %></li>
-        <% end %>
-      </ul>
-    <% else %>
-      <p>None published yet.</p>
-    <% end %>
-  </div>
-
-  <div>
-    <h2>Unpublished (draft)</h2>
-    <% if @pages.any?(&:draft?) %>
-      <ul>
-        <% @pages.select(&:draft?).each do |page| %>
-          <li><%= link_to page.title, page_path(page.slug) %></li>
-        <% end %>
-      </ul>
-    <% else %>
-      <p>No drafts found.</p>
-    <% end %>
-  </div>
-</div>

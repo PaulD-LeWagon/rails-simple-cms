@@ -1,21 +1,24 @@
 <%= render HeroComponent.new(css_class: "hero-component landing-page-hero",
-    src: "https://www.w3schools.com/howto/img_avatar.png",
-    alt: "Avatar Logo",
-    title: "Welcome to the Jungle",
-    subtitle: "Your journey starts here...",
-) %>
-
-<%= render SimpleNavComponent.new(css_class: "header-nav container") %>
+                            src: "https://www.w3schools.com/howto/img_avatar.png",
+                            alt: "Avatar Logo",
+                            title: "Welcome to the Jungle",
+                            subtitle: "Your journey starts here...") %>
 
 <%= render HeaderGroupComponent.new(
-  level: 1,
-  title: "The Simple CMS",
-  subtitle: "By 'The Not Fucking About Crew'!",
-  css_class: "container"
-) %>
+      level: 1,
+      title: "The Simple CMS",
+      subtitle: "By 'The Not Fucking About Crew'!",
+      css_class: "container",
+    ) %>
 
 <div class="container">
 
-  <p><%= "Content to go here..." %></p>
+  <p>
+    This is a simple CMS built with Rails, designed to help you manage your content easily.
+    You can create, edit, and delete pages, as well as manage SEO settings.
+  </p>
+  <p>
+    To get started, check out the <%= link_to "Admin Dashboard", admin_pages_path %> where you can manage your pages.
+  </p>
 
 </div>

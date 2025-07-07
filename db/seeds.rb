@@ -1,14 +1,16 @@
 Faker::Config.random = Random.new(42)
 Page.destroy_all
 
-Random.new.rand(7..21).times do |i|
+pages = ["home", "about", "services", "contact", "privacy", "terms", "sitemap"]
+
+pages.each_with_index do |page_name, i|
 
   # Generate a random title for the page
-  title = "#{Faker::Lorem.unique.word} #{Faker::Company.unique.bs}"
+  title = page_name.titleize
   # Ensure the title is clean and formatted correctly
   title = title.gsub(/[^a-zA-Z0-9\s]/, "").gsub(/\s+/, " ").strip.titleize
   # Randomly determine if the page is published
-  is_published = [true, false].sample
+  is_published = [true, true, false].sample
   # Create a new Page with the generated title and random attributes
   page = Page.new(
     title: title,
@@ -23,7 +25,7 @@ Random.new.rand(7..21).times do |i|
   page.build_seo_meta
   # Ensure the SEO meta is built for the page
   page.seo_meta.meta_title = title
-  page.seo_meta.meta_description = Faker::Lorem.sentence(word_count: Random.new.rand(10..20), supplemental: true)
+  page.seo_meta.meta_description = (Faker::Lorem.sentence(word_count: Random.new.rand(10..20), supplemental: true))[0..160]
   page.seo_meta.keywords = Faker::Lorem.words(number: Random.new.rand(3..5)).join(", ").titleize
   page.seo_meta.og_title = title
   page.seo_meta.og_description = Faker::Lorem.sentence(word_count: Random.new.rand(10..20), supplemental: true)
